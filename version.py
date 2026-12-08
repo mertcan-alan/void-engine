@@ -1,0 +1,9 @@
+short_name = "void"
+name = "Void"
+major = 4
+minor = 8
+patch = 0
+status = "rc"
+module_config = ""
+website = "https://godotengine.org"
+docs = "latest"

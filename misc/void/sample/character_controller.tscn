@@ -1,0 +1,66 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://character_controller.luau" id="1_player"]
+
+[sub_resource type="StandardMaterial3D" id="Material_floor"]
+albedo_color = Color(0.16, 0.14, 0.22, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_floor"]
+material = SubResource("Material_floor")
+size = Vector3(30, 0.5, 30)
+
+[sub_resource type="BoxShape3D" id="Shape_floor"]
+size = Vector3(30, 0.5, 30)
+
+[sub_resource type="CapsuleShape3D" id="Shape_player"]
+radius = 0.35
+height = 1.6
+
+[sub_resource type="StandardMaterial3D" id="Material_player"]
+albedo_color = Color(0.65, 0.51, 0.96, 1)
+
+[sub_resource type="CapsuleMesh" id="Mesh_player"]
+material = SubResource("Material_player")
+radius = 0.35
+height = 1.6
+
+[node name="CharacterDemo" type="Node3D"]
+
+[node name="Floor" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.25, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("Mesh_floor")
+
+[node name="Collision" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("Shape_floor")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.9, -0.6, 0)
+light_energy = 1.4
+shadow_enabled = true
+
+[node name="Player" type="CharacterBody3D" parent="."]
+position = Vector3(0, 1.1, 0)
+script = ExtResource("1_player")
+
+[node name="Collision" type="CollisionShape3D" parent="Player"]
+shape = SubResource("Shape_player")
+
+[node name="Mesh" type="MeshInstance3D" parent="Player"]
+mesh = SubResource("Mesh_player")
+
+[node name="Camera" type="Camera3D" parent="Player"]
+position = Vector3(0, 5.4, 7)
+rotation = Vector3(-0.62, 0, 0)
+current = true
+
+[node name="HUD" type="CanvasLayer" parent="Player"]
+
+[node name="Controls" type="Label" parent="Player/HUD"]
+offset_left = 18.0
+offset_top = -40.0
+offset_right = 400.0
+offset_bottom = -8.0
+theme_override_font_sizes/font_size = 18
+text = "WASD  Move    /    Space  Jump"

@@ -1,0 +1,41 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://workshop.luau" id="1_script"]
+
+[node name="Workspace" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Artifact" type="Node2D" parent="."]
+position = Vector2(400, 214)
+
+[node name="Shell" type="Polygon2D" parent="Artifact"]
+color = Color(0.62, 0.51, 0.96, 1)
+polygon = PackedVector2Array(0, -84, 84, 0, 0, 84, -84, 0)
+
+[node name="Core" type="Polygon2D" parent="Artifact"]
+color = Color(0.051, 0.047, 0.083, 1)
+polygon = PackedVector2Array(0, -60, 60, 0, 0, 60, -60, 0)
+
+[node name="Orbit" type="Line2D" parent="Artifact"]
+points = PackedVector2Array(-62, 40, 62, -40)
+width = 3.0
+default_color = Color(0.94, 0.9, 1, 1)
+antialiased = true
+
+[node name="Title" type="Label" parent="."]
+offset_right = 800.0
+offset_top = 37.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.94, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 28
+text = "VOID WORKSHOP"
+horizontal_alignment = 1
+
+[node name="Status" type="Label" parent="."]
+offset_right = 800.0
+offset_top = 369.0
+offset_bottom = 414.0
+theme_override_colors/font_color = Color(0.63, 0.6, 0.74, 1)
+theme_override_font_sizes/font_size = 16
+text = "Luau başlatılıyor"
+horizontal_alignment = 1

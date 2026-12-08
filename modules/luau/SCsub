@@ -1,0 +1,23 @@
+#!/usr/bin/env python
+
+Import("env", "env_modules")
+
+module_env = env_modules.Clone()
+components = ("Common", "Ast", "Compiler", "VM")
+include_dirs = [f"#thirdparty/luau/{component}/include" for component in components]
+module_env.Prepend(CPPPATH=include_dirs)
+
+# Luau's VM and compiler use C++ exceptions. The rest of the engine follows the global setting.
+if env["disable_exceptions"]:
+    if env.msvc:
+        module_env["CPPDEFINES"] = [define for define in module_env["CPPDEFINES"] if define != ("_HAS_EXCEPTIONS", 0)]
+        module_env.Append(CXXFLAGS=["/EHsc"])
+    else:
+        module_env.Append(CXXFLAGS=["-fexceptions"])
+
+module_env.add_source_files(env.modules_sources, "*.cpp")
+
+vendor_env = module_env.Clone()
+vendor_env.disable_warnings()
+for component in components:
+    vendor_env.add_source_files(env.modules_sources, f"#thirdparty/luau/{component}/src/*.cpp")
